@@ -105,7 +105,7 @@ const LEVELS = [
       "D", "Y", "I", "P",
       "B", "A", "N", "G",
       "U", "S", "A", "K",
-      "K", "O", "T", "E"
+      "S", "E", "T", "O"
     ],
     words: ["DYIP", "BUS", "BANGKA", "KOTSE"]
   },
