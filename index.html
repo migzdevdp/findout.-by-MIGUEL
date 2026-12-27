@@ -1,116 +1,182 @@
 <!DOCTYPE html>
-<html lang="tl">
+<html lang="tl" data-theme="system">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>findout. by MIGUEL</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+
+  <!-- SCREEN 1: STUDIO SPLASH -->
+  <div id="studio-splash" class="overlay-screen active">
+    <div class="studio-logo-wrap">
+      <div class="studio-mark">
+        <span></span><span></span>
+        <span></span><span></span>
+      </div>
+      <div class="studio-name">K.BUDDIES</div>
+      <div class="studio-sub">STUDIO</div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: TITLE & LOADING -->
+  <div id="loading-screen" class="overlay-screen">
+    <div class="splash-brand">
+      <h1>findout.</h1>
+      <span class="splash-author">by MIGUEL</span>
+    </div>
+
+    <div class="loader-wrap">
+      <div class="tile-loader">
+        <div class="loader-tile" style="--i:0">F</div>
+        <div class="loader-tile" style="--i:1">I</div>
+        <div class="loader-tile" style="--i:2">N</div>
+        <div class="loader-tile" style="--i:3">D</div>
+      </div>
+      <div class="loader-text">Naglo-load...</div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: HOME / MAIN MENU -->
+  <div id="home-screen" class="overlay-screen">
+    <div class="home-top">
+      <button id="btn-home-settings" class="icon-btn" aria-label="Settings">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="home-center">
+      <h1 class="home-title">findout.</h1>
+      <p class="home-author">by MIGUEL</p>
+    </div>
+
+    <div class="home-actions">
+      <button id="btn-classic" class="menu-main-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+        </svg>
+        <span>Classic</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: ACTUAL GAME CONTAINER -->
   <div class="game-container">
-    <!-- Top Header -->
     <header class="top-bar">
       <div class="brand">
-        <h1>findout.<span class="by-author">by MIGUEL</span></h1>
+        <div class="brand-row">
+          <button id="btn-back-home" class="icon-btn" aria-label="Bumalik sa Home">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+          </button>
+          <h1>findout.<span class="by-author">by MIGUEL</span></h1>
+        </div>
         <div id="level-display" class="level-label">LEVEL 1</div>
       </div>
 
       <div class="header-right">
         <div class="icons">
-          <!-- Sound Mute / Unmute Toggle -->
           <button id="btn-sound" class="icon-btn" aria-label="Tunog">
-            <svg id="icon-sound-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg id="icon-sound-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
               <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
               <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
             </svg>
-            <svg id="icon-sound-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+            <svg id="icon-sound-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
               <line x1="23" y1="9" x2="17" y2="15"></line>
               <line x1="17" y1="9" x2="23" y2="15"></line>
             </svg>
           </button>
 
-          <!-- Stats Modal Button -->
           <button id="btn-stats" class="icon-btn" aria-label="Estadistika">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="18" y1="20" x2="18" y2="10"></line>
               <line x1="12" y1="20" x2="12" y2="4"></line>
               <line x1="6" y1="20" x2="6" y2="14"></line>
             </svg>
           </button>
 
-          <!-- Levels Modal Button -->
           <button id="btn-levels" class="icon-btn" aria-label="Mga Level">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
             </svg>
           </button>
 
-          <!-- Settings / Menu Modal Button (Theme + Instructions) -->
-          <button id="btn-menu" class="icon-btn" aria-label="Settings at Gabay">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <button id="btn-menu" class="icon-btn" aria-label="Settings">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="3"></circle>
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
             </svg>
           </button>
         </div>
 
         <div class="badge-row">
-          <!-- Bonus Words Pill -->
-          <button id="btn-bonus" class="bonus-badge" aria-label="Bonus Words">
-            <span>EXTRA</span>
+          <button id="btn-bonus" class="bonus-badge">
+            <span>★</span>
             <span id="bonus-count">0</span>
           </button>
-
-          <!-- Hint Pill -->
-          <button id="btn-hint" class="streak-badge" aria-label="Hint">
-            <span>HINT</span>
+          <button id="btn-hint" class="streak-badge">
+            <span>💡</span>
             <span id="hint-count">3</span>
           </button>
         </div>
       </div>
     </header>
 
-    <!-- Timer & Theme -->
     <section class="info-section">
       <div id="timer" class="timer">00:00</div>
       <h2 id="theme-title" class="theme-title">Sa Hapag-kainan</h2>
     </section>
 
-    <!-- 4x4 Grid Board -->
     <main class="board-wrapper">
       <canvas id="line-canvas"></canvas>
       <div id="grid-board" class="grid-board"></div>
     </main>
 
-    <!-- Word Length Hints -->
     <footer id="hints-container" class="hints-section"></footer>
   </div>
 
-  <!-- Custom Modal -->
+  <!-- MODAL (Ginagamit din para sa Classic -> 4x4 Mode option) -->
   <div id="custom-modal" class="modal-overlay">
     <div class="modal-card">
-      <div id="modal-tag" class="modal-tag">IMPORMASYON</div>
-      <h3 id="modal-title" class="modal-title">Pamagat</h3>
+      <div id="modal-tag" class="modal-tag">TAG</div>
+      <h3 id="modal-title" class="modal-title">Title</h3>
       <div class="modal-divider"></div>
-      <div id="modal-body" class="modal-body">Mensahe</div>
+      <div id="modal-body" class="modal-body"></div>
 
-      <!-- Theme Switcher (Visible in Settings Modal) -->
-      <div id="modal-theme-section" class="theme-switcher" style="display: none;">
-        <div class="theme-switcher-label">Tema ng Screen</div>
+      <!-- Mode Selection Container (Classic -> 4x4 Mode) -->
+      <div id="modal-mode-section" class="mode-options" style="display:none;">
+        <button id="btn-mode-4x4" class="mode-choice-btn">
+          <div class="mode-choice-left">
+            <span class="mode-choice-title">4x4 Mode</span>
+            <span class="mode-choice-desc">Klasikong 4x4 word grid (50 Levels)</span>
+          </div>
+          <span class="mode-choice-arrow">→</span>
+        </button>
+      </div>
+
+      <div id="modal-theme-section" class="theme-switcher" style="display:none;">
+        <div class="theme-switcher-label">Tema ng App</div>
         <div class="theme-options">
-          <button type="button" class="theme-opt-btn" data-theme="system">System</button>
-          <button type="button" class="theme-opt-btn" data-theme="light">Light</button>
-          <button type="button" class="theme-opt-btn" data-theme="dark">Dark</button>
+          <button class="theme-opt-btn" data-theme="system">System</button>
+          <button class="theme-opt-btn" data-theme="light">Light</button>
+          <button class="theme-opt-btn" data-theme="dark">Dark</button>
         </div>
       </div>
 
-      <!-- Level Grid (Visible in Levels Modal) -->
-      <div id="modal-level-grid" class="level-grid" style="display: none;"></div>
+      <div id="modal-level-grid" class="level-grid" style="display:none;"></div>
 
       <button id="modal-btn" class="modal-btn">Magpatuloy</button>
     </div>

@@ -478,9 +478,128 @@ const LEVELS = [
     ],
     words: ["BANDERA", "MUSIKA", "PARADA", "SAYAW"],
     trivia: "Halos bawat bayan at barangay sa Pilipinas ay may taunang pista na ipinagdiriwang sa pamamagitan ng makukulay na banderitas, parada, at salu-salo."
+  },
+  {
+    level: 41,
+    theme: "Mga Kakanin",
+    grid: [
+      "B", "K", "S", "O",
+      "O", "I", "U", "T",
+      "N", "A", "S", "P",
+      "T", "N", "I", "A"
+    ],
+    words: ["PUTO", "BIKO", "SAPIN", "KUTSINTA"],
+    trivia: "Ang Sapin-sapin ay gawa sa malagkit na bigas at gata na may iba't ibang kulay at patong na sumisimbolo sa pagkakaisa."
+  },
+  {
+    level: 42,
+    theme: "Mga Bayani",
+    grid: [
+      "I", "I", "B", "A",
+      "N", "U", "S", "M",
+      "G", "N", "L", "I",
+      "N", "A", "Z", "R"
+    ],
+    words: ["RIZAL", "LUNA", "SILANG", "MABINI"],
+    trivia: "Si Dr. Jose Rizal ay marunong magsalita ng mahigit 20 iba't ibang wika, kabilang ang Espanyol, Pranses, Aleman, at Hapon."
+  },
+  {
+    level: 43,
+    theme: "Sikat na Pasyalan",
+    grid: [
+      "L", "H", "R", "B",
+      "O", "Y", "O", "A",
+      "N", "P", "A", "C",
+      "A", "W", "A", "L"
+    ],
+    words: ["BORACAY", "BOHOL", "PALAWAN"],
+    trivia: "Ang Puerto Princesa Subterranean River sa Palawan ay kinilala bilang isa sa New 7 Wonders of Nature noong 2012."
+  },
+  {
+    level: 44,
+    theme: "Sa Eskwela",
+    grid: [
+      "E", "S", "A", "G",
+      "O", "I", "U", "L",
+      "S", "R", "P", "K",
+      "A", "B", "A", "G"
+    ],
+    words: ["GURO", "KLASE", "PISARA", "BAG"],
+    trivia: "Ang Unibersidad ng Santo Tomas (UST) na itinatag noong 1611 ang pinakamatandang unibersidad sa buong Asya."
+  },
+  {
+    level: 45,
+    theme: "Gamit sa Bahay",
+    grid: [
+      "I", "G", "B", "A",
+      "S", "S", "I", "N",
+      "U", "L", "A", "L",
+      "K", "N", "Y", "W"
+    ],
+    words: ["WALIS", "SUKLAY", "BANIG", "UNAN"],
+    trivia: "Ang tradisyonal na banig sa Pilipinas ay hinahabi mula sa pinatuyong dahon ng pandan, buri, o tikog."
+  },
+  {
+    level: 46,
+    theme: "Sa Kainan",
+    grid: [
+      "W", "B", "A", "S",
+      "A", "R", "I", "K",
+      "M", "N", "O", "D",
+      "T", "I", "G", "K"
+    ],
+    words: ["TINIDOR", "MANGKOK", "SABAW"],
+    trivia: "Ang 'boodle fight' ay isang tradisyong Pilipino ng sabay-sabay na pagkain nang nakakamay sa mahabang dahon ng saging."
+  },
+  {
+    level: 47,
+    theme: "Hayop sa Tubig",
+    grid: [
+      "A", "E", "M", "P",
+      "Y", "I", "N", "A",
+      "L", "O", "N", "T",
+      "A", "B", "G", "I"
+    ],
+    words: ["BALYENA", "PATING", "ALIMANGO"],
+    trivia: "Ang Butanding (Whale Shark) na madalas makita sa Donsol, Sorsogon ang pinakamalaking uri ng isda sa buong mundo."
+  },
+  {
+    level: 48,
+    theme: "Hugis at Kulay",
+    grid: [
+      "G", "O", "B", "I",
+      "O", "U", "L", "T",
+      "L", "K", "S", "A",
+      "P", "U", "T", "I"
+    ],
+    words: ["BILOG", "TATSULOK", "PUTI"],
+    trivia: "Ang watawat ng Pilipinas ay may puting tatsulok sa kaliwa na sumisimbolo sa pagkakapantay-pantay at kapatiran."
+  },
+  {
+    level: 49,
+    theme: "Sayaw at Musika",
+    grid: [
+      "T", "I", "N", "I",
+      "G", "N", "L", "K",
+      "A", "I", "R", "A",
+      "K", "N", "T", "A"
+    ],
+    words: ["GITARA", "TINIKLING", "KANTA"],
+    trivia: "Ang sayaw na Tinikling ay hango sa galaw ng ibong tikling habang umiiwas sa mga patibong na kawayan sa palayan."
+  },
+  {
+    level: 50,
+    theme: "Wika at Bansa",
+    grid: [
+      "N", "S", "N", "W",
+      "Y", "A", "I", "A",
+      "A", "I", "P", "K",
+      "P", "B", "L", "I"
+    ],
+    words: ["PILIPINAS", "WIKA", "BAYAN"],
+    trivia: "Mayroong mahigit 170 na iba't ibang katutubong wika at diyalekto na ginagamit sa buong kapuluan ng Pilipinas."
   }
 ];
-
 const BONUS_DICTIONARY = new Set([
   "Suka", "Tasa", "Kain", "Asin", "Sari", "Gala", "Kana", "Sana",
   "Saging", "Pina", "Gabi", "Pala", "Labi", "Pila", "Sila", "Bila",
@@ -873,6 +992,7 @@ const customModal = document.getElementById("custom-modal");
 const modalTag = document.getElementById("modal-tag");
 const modalTitle = document.getElementById("modal-title");
 const modalBody = document.getElementById("modal-body");
+const modalModeSection = document.getElementById("modal-mode-section");
 const modalThemeSection = document.getElementById("modal-theme-section");
 const modalLevelGrid = document.getElementById("modal-level-grid");
 const modalBtn = document.getElementById("modal-btn");
@@ -891,6 +1011,7 @@ function showModal(options) {
   modalBtn.textContent = options.btnText || "Magpatuloy";
   modalCallback = options.onConfirm || null;
 
+  modalModeSection.style.display = options.showMode ? "flex" : "none";
   modalThemeSection.style.display = options.showTheme ? "block" : "none";
 
   if (options.showLevels) {
@@ -932,7 +1053,6 @@ function closeModal() {
 }
 
 modalBtn.addEventListener("click", closeModal);
-
 function initGame(levelIdx) {
   if (typeof levelIdx === "undefined") levelIdx = currentLevelIndex;
   currentLevelIndex = levelIdx % LEVELS.length;
@@ -1277,7 +1397,7 @@ function checkSelectedWord() {
     return;
   }
 
-  // 2. Bonus Word Match (Valid Tagalog word not in target list)
+  // 2. Bonus Word Match
   if (
     !levelData.words.includes(formedWord) &&
     !foundBonusWords.includes(formedWord) &&
@@ -1289,7 +1409,6 @@ function checkSelectedWord() {
     saveStats();
     SoundEngine.playBonusWord();
 
-    // Every 3 bonus words in a level awards +1 Hint
     if (foundBonusWords.length % 3 === 0) {
       hintsLeft++;
       hintCountEl.textContent = hintsLeft;
@@ -1299,12 +1418,11 @@ function checkSelectedWord() {
     return;
   }
 
-  // 3. Wrong Word Shake (if not already found)
+  // 3. Wrong Word Shake
   if (!foundWords.includes(formedWord) && !foundBonusWords.includes(formedWord)) {
     triggerWrongShake(currentIndices);
   }
 }
-
 gridBoard.addEventListener("touchstart", function(e) {
   e.preventDefault();
   const touch = e.touches[0];
@@ -1438,8 +1556,8 @@ document.getElementById("btn-levels").addEventListener("click", function() {
   });
 });
 
-// Settings & Instructions Modal Button
-document.getElementById("btn-menu").addEventListener("click", function() {
+// Settings & Instructions Modal Button (Sa loob ng Game at sa Home)
+function openSettingsModal() {
   SoundEngine.init();
   showModal({
     tag: "SETTINGS AT GABAY",
@@ -1448,8 +1566,54 @@ document.getElementById("btn-menu").addEventListener("click", function() {
     btnText: "Isara",
     showTheme: true
   });
+}
+
+document.getElementById("btn-menu").addEventListener("click", openSettingsModal);
+document.getElementById("btn-home-settings").addEventListener("click", openSettingsModal);
+
+// =========================================
+// SPLASH, LOADING & HOME SCREEN NAVIGATION
+// =========================================
+const studioSplash = document.getElementById("studio-splash");
+const loadingScreen = document.getElementById("loading-screen");
+const homeScreen = document.getElementById("home-screen");
+
+// Sequence: K.BUDDIES STUDIO (2s) -> findout. Loading (2.2s) -> Home Menu
+setTimeout(function() {
+  studioSplash.classList.remove("active");
+  loadingScreen.classList.add("active");
+
+  setTimeout(function() {
+    loadingScreen.classList.remove("active");
+    homeScreen.classList.add("active");
+  }, 2200);
+}, 2000);
+
+// Classic Button -> Lalabas ang 4x4 Mode option
+document.getElementById("btn-classic").addEventListener("click", function() {
+  SoundEngine.init();
+  showModal({
+    tag: "CLASSIC",
+    title: "Pumili ng Mode",
+    bodyHTML: "Piliin ang available na mode para magsimula:",
+    btnText: "Bumalik",
+    showMode: true
+  });
 });
 
-// Initialize Mute Icon State & Start Game
+// 4x4 Mode Choice -> Papasok sa mismong game
+document.getElementById("btn-mode-4x4").addEventListener("click", function() {
+  closeModal();
+  homeScreen.classList.remove("active");
+  initGame(currentLevelIndex);
+});
+
+// Back to Home Button mula sa Game Header
+document.getElementById("btn-back-home").addEventListener("click", function() {
+  SoundEngine.init();
+  clearInterval(timerInterval);
+  homeScreen.classList.add("active");
+});
+
+// Initialize Mute Icon State
 SoundEngine.setMuted(appSettings.muted);
-initGame(currentLevelIndex);

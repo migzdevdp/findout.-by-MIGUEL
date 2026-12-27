@@ -93,6 +93,284 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+/* =========================================
+   SPLASH, LOADING & HOME OVERLAY SCREENS
+   ========================================= */
+.overlay-screen {
+  position: fixed;
+  inset: 0;
+  background-color: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.4s ease, visibility 0.4s ease, background-color 0.2s ease;
+}
+
+.overlay-screen.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+#studio-splash {
+  z-index: 40;
+}
+
+#loading-screen {
+  z-index: 35;
+  justify-content: space-between;
+  padding: 18vh 24px 14vh;
+}
+
+#home-screen {
+  z-index: 30;
+  justify-content: space-between;
+  padding: 20px 24px 48px;
+}
+
+/* Screen 1: K.BUDDIES STUDIO Minimalist Logo */
+.studio-logo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeScaleIn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.studio-mark {
+  display: grid;
+  grid-template-columns: repeat(2, 14px);
+  gap: 5px;
+  margin-bottom: 16px;
+}
+
+.studio-mark span {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background-color: var(--text-main);
+}
+
+.studio-mark span:nth-child(2) {
+  background-color: var(--accent-green);
+}
+
+.studio-name {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: var(--text-main);
+  line-height: 1.1;
+}
+
+.studio-sub {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  padding-left: 5px;
+}
+
+/* Screen 2: Title & Connected 2x2 Letter Loader */
+.splash-brand {
+  text-align: center;
+  animation: fadeScaleIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.splash-brand h1 {
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  color: var(--text-main);
+  line-height: 1;
+}
+
+.splash-author {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+.loader-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.tile-loader {
+  display: grid;
+  grid-template-columns: repeat(2, 36px);
+  grid-template-rows: repeat(2, 36px);
+  gap: 6px;
+}
+
+.loader-tile {
+  background-color: var(--tile-bg);
+  color: var(--text-main);
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: tileWave 1.4s infinite ease-in-out;
+  animation-delay: calc(var(--i) * 0.16s);
+}
+
+@keyframes tileWave {
+  0%, 100% {
+    background-color: var(--tile-bg);
+    color: var(--text-main);
+    transform: scale(1) rotate(0deg);
+  }
+  35% {
+    background-color: var(--accent-green);
+    color: #ffffff;
+    transform: scale(1.12) rotate(-8deg);
+  }
+}
+
+.loader-text {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+@keyframes fadeScaleIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Screen 3: Home Menu */
+.home-top {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.home-center {
+  text-align: center;
+}
+
+.home-title {
+  font-size: 46px;
+  font-weight: 900;
+  letter-spacing: -1.8px;
+  color: var(--text-main);
+  line-height: 1;
+}
+
+.home-author {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+.home-actions {
+  width: 100%;
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.menu-main-btn {
+  width: 100%;
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: none;
+  border-radius: 16px;
+  padding: 16px 24px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.15);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.menu-main-btn:active {
+  transform: scale(0.96);
+  background-color: var(--btn-primary-active);
+}
+
+/* Mode Choice Button inside Classic Modal */
+.mode-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.mode-choice-btn {
+  width: 100%;
+  background-color: var(--surface-subtle);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.mode-choice-btn:active {
+  transform: scale(0.97);
+  border-color: var(--accent-green);
+}
+
+.mode-choice-left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mode-choice-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.mode-choice-desc {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.mode-choice-arrow {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--accent-green);
+}
+
+/* =========================================
+   MAIN GAME CONTAINER
+   ========================================= */
 .game-container {
   width: 100%;
   max-width: 420px;
@@ -110,8 +388,14 @@ body {
   padding-top: 4px;
 }
 
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .brand h1 {
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 800;
   letter-spacing: -1px;
   color: var(--text-main);
@@ -132,6 +416,7 @@ body {
   letter-spacing: 1px;
   color: var(--text-muted);
   margin-top: 6px;
+  padding-left: 26px;
 }
 
 .header-right {
